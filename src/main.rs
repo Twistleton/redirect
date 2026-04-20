@@ -18,6 +18,7 @@ async fn main() {
         .route("/", get(redirect_handler))
         .with_state(target);
     let listener = tokio::net::TcpListener::bind(format!("0.0.0.0:{}", args.port)).await.unwrap();
+    println!("Listening on 0.0.0.0:{} → redirecting to {}", args.port, args.target);
     axum::serve(listener, app).await.unwrap();
 }
 
